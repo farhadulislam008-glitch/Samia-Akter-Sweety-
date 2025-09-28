@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার Telegram Mini App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .missions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .mission {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .mission button {
+            padding: 10px 15px;
+            font-size: 16px;
+            margin-top: 10px;
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .mission button:hover {
+            background-color: #005f99;
+        }
+    </style>
+</head>
+<body>
+    <h1>স্বাগতম আমার Mini App-এ!</h1>
+
+    <div class="profile">
+        <img src="https://via.placeholder.com/100" alt="Profile">
+        <p>আপনার টাকার পরিমাণ: <span id="balance">0</span> টাকা</p>
+    </div>
+
+    <div class="missions">
+        <div class="mission">
+            <h3>মিশন ১: বিকাশ/নগর/রকেট লিংক</h3>
+            <p>টাকা উত্তোলন করতে নিচের বাটন ক্লিক করুন।</p>
+            <button onclick="openLink('https://example.com/withdraw')">উত্তোলন করুন</button>
+        </div>
+        <div class="mission">
+            <h3>মিশন ২: দৈনিক ১০টি অ্যাড দেখা</h3>
+            <p>প্রতি অ্যাড দেখলে ১০ টাকা পাবেন।</p>
+            <button onclick="earnAds()">অ্যাড দেখুন</button>
+        </div>
+        <div class="mission">
+            <h3>মিশন ৩: প্রোফাইল ও তথ্য দেখা</h3>
+            <p>আপনার প্রোফাইল ছবি ও অ্যাকাউন্টের টাকার পরিমাণ দেখুন।</p>
+            <button onclick="showProfile()">দেখুন</button>
+        </div>
+    </div>
+
+    <script>
+        let balance = 0;
+        function earnAds() {
+            if(balance < 100){ // প্রতিদিন ১০টি অ্যাড x ১০ টাকা
+                balance += 10;
+                document.getElementById('balance').innerText = balance;
+                alert('আপনি ১০ টাকা ইনকাম করেছেন!');
+            } else {
+                alert('আজকের জন্য সব অ্যাড দেখা হয়েছে।');
+            }
+        }
+
+        function showProfile() {
+            alert('আপনার প্রোফাইল ছবি এবং টাকার পরিমাণ এখানে দেখানো হবে।\nটাকা: ' + balance + ' টাকা');
+        }
+
+        function openLink(url) {
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
